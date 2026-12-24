@@ -1,24 +1,24 @@
-# Manajemen Produk Laravel
+# Laravel Product Management
 
-Aplikasi Laravel untuk mengelola produk melalui halaman web dan REST API. API ini menjadi sumber data bagi [flutter_tugastigabelas](https://github.com/rifkihariyanto25/flutter_tugastigabelas).
+A Laravel application for managing products through web pages and a REST API. The API is the data source for [flutter_tugastigabelas](https://github.com/rifkihariyanto25/flutter_tugastigabelas).
 
-## Fitur
+## Features
 
-- Tambah, ubah, hapus, dan tampilkan produk
-- Unggah gambar produk
-- REST API produk pada `/api/product`
-- Notifikasi surel saat produk dibuat atau diperbarui
+- Add, edit, delete, and list products
+- Product image upload
+- Product REST API at `/api/product`
+- Email notifications when a product is created or updated
 
-## Teknologi
+## Tech Stack
 
 - Laravel 12
 - PHP 8.2
 - Yajra DataTables
-- Tailwind CSS dan Vite
+- Tailwind CSS and Vite
 
-## Cara Menjalankan
+## Getting Started
 
-Prasyarat: PHP 8.2 atau lebih baru, Composer, dan Node.js.
+Prerequisites: PHP 8.2 or later, Composer, and Node.js.
 
 ```bash
 git clone https://github.com/rifkihariyanto25/laravel_tugastigabelas.git
@@ -33,10 +33,10 @@ npm run build
 php artisan serve
 ```
 
-Sesuaikan koneksi basis data pada berkas `.env` sebelum menjalankan migrasi.
+Set the database connection in `.env` before running the migrations.
 
-Halaman produk tersedia di `http://localhost:8000/products`.
+The product page is available at `http://localhost:8000/products`.
 
-## Catatan
+## Notes
 
-- Konfigurasi bawaan mencatat surel ke berkas log. Ubah `MAIL_MAILER` pada `.env` untuk mengirim surel sebenarnya.
+- The default configuration writes emails to the log file. Change `MAIL_MAILER` in `.env` to send real emails.
