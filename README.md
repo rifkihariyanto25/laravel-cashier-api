@@ -1,6 +1,6 @@
 # Laravel Product Management
 
-A Laravel application for managing products through web pages and a REST API. The API is the data source for [flutter_tugastigabelas](https://github.com/rifkihariyanto25/flutter_tugastigabelas).
+A Laravel application for managing products through web pages and a REST API. The API is the data source for [flutter-product-list](https://github.com/rifkihariyanto25/flutter-product-list).
 
 ## Features
 
@@ -21,8 +21,8 @@ A Laravel application for managing products through web pages and a REST API. Th
 Prerequisites: PHP 8.2 or later, Composer, and Node.js.
 
 ```bash
-git clone https://github.com/rifkihariyanto25/laravel_tugastigabelas.git
-cd laravel_tugastigabelas
+git clone https://github.com/rifkihariyanto25/laravel-product-api.git
+cd laravel-product-api
 composer install
 npm install
 cp .env.example .env
