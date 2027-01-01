@@ -26,6 +26,7 @@ class ProductRequest extends FormRequest
         return [
             'nama' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
+            'stok' => 'nullable|integer|between:-1000000,1000000',
             'deskripsi' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
@@ -41,6 +42,7 @@ class ProductRequest extends FormRequest
         return [
             'nama' => 'Nama Produk',
             'harga' => 'Harga',
+            'stok' => 'Stok',
             'deskripsi' => 'Deskripsi',
             'image' => 'Gambar',
         ];
@@ -58,6 +60,8 @@ class ProductRequest extends FormRequest
             'harga.required' => 'Harga wajib diisi',
             'harga.numeric' => 'Harga harus berupa angka',
             'harga.min' => 'Harga tidak boleh kurang dari 0',
+            'stok.integer' => 'Stok harus berupa bilangan bulat',
+            'stok.between' => 'Stok di luar batas yang wajar',
             'image.image' => 'File harus berupa gambar',
             'image.mimes' => 'Format gambar harus jpeg, png, jpg, atau gif',
             'image.max' => 'Ukuran gambar tidak boleh lebih dari 2MB',

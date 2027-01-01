@@ -127,6 +127,12 @@ class ProductController extends Controller
             $validated['image_path'] = $path;
         }
 
+        // Stok yang tidak diubah di formulir dibiarkan, supaya penjualan yang masuk
+        // selama halaman ini terbuka tidak tertimpa
+        if ($request->input('stok') === $request->input('stok_awal')) {
+            unset($validated['stok']);
+        }
+
         $product->update($validated);
 
         // Kirim email notifikasi

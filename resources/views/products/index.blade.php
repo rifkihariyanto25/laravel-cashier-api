@@ -13,6 +13,7 @@
                 <tr>
                     <th>Nama</th>
                     <th>Harga</th>
+                    <th>Stok</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -21,6 +22,7 @@
                 <tr>
                     <td><a href="{{ route('products.show', $product) }}">{{ $product->nama }}</a></td>
                     <td>Rp{{ number_format($product->harga, 0, ',', '.') }}</td>
+                    <td>{{ $product->stok ?? 'Tidak dihitung' }}</td>
                     <td>
                         <a href="{{ route('products.edit', $product->id) }}" class="btn btn-primary btn-sm">Edit</a>
                         <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display:inline">

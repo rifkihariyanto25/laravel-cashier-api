@@ -28,4 +28,19 @@ class ProductPageTest extends TestCase
         $this->delete("/products/{$product->id}")->assertRedirect('/products');
         $this->assertSame(0, Product::count());
     }
+
+    public function test_saving_an_old_form_does_not_undo_stock_sold_meanwhile(): void
+    {
+        $product = Product::create(['nama' => 'Kopi', 'harga' => 75000, 'stok' => 7]);
+        $form = ['nama' => 'Kopi', 'harga' => 80000, 'stok_awal' => '10'];
+
+        $this->put("/products/{$product->id}", [...$form, 'stok' => '10']);
+        $this->assertSame(7, $product->fresh()->stok);
+
+        $this->put("/products/{$product->id}", [...$form, 'stok' => '24']);
+        $this->assertSame(24, $product->fresh()->stok);
+
+        $this->put("/products/{$product->id}", [...$form, 'stok' => '']);
+        $this->assertNull($product->fresh()->stok);
+    }
 }

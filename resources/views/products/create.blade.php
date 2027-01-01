@@ -28,6 +28,15 @@
             </div>
             
             <div class="mb-3">
+                <label for="stok" class="form-label">Stok</label>
+                <input type="number" class="form-control @error('stok') is-invalid @enderror" id="stok" name="stok" value="{{ old('stok') }}" aria-describedby="stok-bantuan">
+                <div id="stok-bantuan" class="form-text">Kosongkan bila stoknya tidak perlu dihitung.</div>
+                @error('stok')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+            
+            <div class="mb-3">
                 <label for="deskripsi" class="form-label">Deskripsi</label>
                 <textarea class="form-control @error('deskripsi') is-invalid @enderror" id="deskripsi" name="deskripsi" rows="3">{{ old('deskripsi') }}</textarea>
                 @error('deskripsi')

@@ -5,6 +5,7 @@ A Laravel application for managing products through web pages and a REST API. Th
 ## Features
 
 - Add, edit, delete, and list products
+- Optional stock count per product
 - Product image upload
 - Read-only product REST API at `/api/product`
 - Email notifications when a product is created or updated
