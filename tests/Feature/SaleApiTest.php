@@ -29,8 +29,8 @@ class SaleApiTest extends TestCase
             'kode' => (string) Str::uuid(),
             'dibayar' => 50000,
             'items' => [
-                ['product_id' => $this->kopi->id, 'harga' => 12500.5, 'jumlah' => 2],
-                ['product_id' => $this->jasa->id, 'harga' => 6000, 'jumlah' => 1],
+                ['product_id' => $this->kopi->id, 'nama' => 'Kopi', 'harga' => 12500.5, 'jumlah' => 2],
+                ['product_id' => $this->jasa->id, 'nama' => 'Isi galon', 'harga' => 6000, 'jumlah' => 1],
             ],
             ...$changes,
         ];
@@ -67,21 +67,47 @@ class SaleApiTest extends TestCase
 
     public function test_selling_more_than_the_counted_stock_is_allowed(): void
     {
-        $items = [['product_id' => $this->kopi->id, 'harga' => 12500.5, 'jumlah' => 4]];
+        $items = [['product_id' => $this->kopi->id, 'nama' => 'Kopi', 'harga' => 12500.5, 'jumlah' => 4]];
 
         $this->postJson('/api/sales', $this->sale(['items' => $items, 'dibayar' => 50002]))->assertCreated();
 
         $this->assertSame(-1, $this->kopi->fresh()->stok);
     }
 
+    public function test_a_sale_made_offline_keeps_its_time_price_and_deleted_product(): void
+    {
+        $sale = $this->sale(['waktu' => '2026-12-30T18:30:00.000+07:00']);
+        $this->kopi->update(['harga' => 99000]);
+        $this->jasa->delete();
+
+        $this->postJson('/api/sales', $sale)
+            ->assertCreated()
+            ->assertJsonPath('data.total', 31001)
+            ->assertJsonPath('data.waktu', '2026-12-30T11:30:00.000000Z')
+            ->assertJsonPath('data.items.1.nama', 'Isi galon')
+            ->assertJsonPath('data.items.1.product_id', null);
+        $this->assertSame(1, $this->kopi->fresh()->stok);
+
+        $this->postJson("/api/sales/{$sale['kode']}/cancel")->assertOk();
+        $this->assertSame(3, $this->kopi->fresh()->stok);
+    }
+
+    public function test_a_clock_that_runs_ahead_does_not_create_a_future_sale(): void
+    {
+        $this->freezeSecond();
+
+        $this->postJson('/api/sales', $this->sale(['waktu' => now()->addYear()->toIso8601String()]))->assertCreated();
+
+        $this->assertTrue(Sale::sole()->waktu->equalTo(now()));
+    }
+
     public function test_wrong_sales_are_refused_and_change_nothing(): void
     {
-        $item = ['product_id' => $this->kopi->id, 'harga' => 12500.5, 'jumlah' => 1];
+        $item = ['product_id' => $this->kopi->id, 'nama' => 'Kopi', 'harga' => 12500.5, 'jumlah' => 1];
 
         $this->postJson('/api/sales', $this->sale(['dibayar' => 31000]))
             ->assertUnprocessable()->assertJsonPath('message', 'Uang yang diterima kurang.');
-        $this->postJson('/api/sales', $this->sale(['items' => [[...$item, 'harga' => 1]]]))->assertConflict();
-        $this->postJson('/api/sales', $this->sale(['items' => [[...$item, 'product_id' => 999]]]))->assertConflict();
+        $this->postJson('/api/sales', $this->sale(['items' => [[...$item, 'harga' => -1]]]))->assertUnprocessable();
         $this->postJson('/api/sales', $this->sale(['items' => [[...$item, 'jumlah' => -5]]]))->assertUnprocessable();
         $this->postJson('/api/sales', $this->sale(['items' => [$item, $item]]))->assertUnprocessable();
         $this->postJson('/api/sales', $this->sale(['items' => []]))->assertUnprocessable();

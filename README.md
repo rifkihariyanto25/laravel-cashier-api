@@ -51,11 +51,12 @@ The product page is available at `http://localhost:8000/products`.
 {
   "kode": "7f0c9a52-5f0e-4a3c-9d7b-0a4b8f0f1c11",
   "dibayar": 50000,
-  "items": [{ "product_id": 1, "harga": 12500, "jumlah": 2 }]
+  "waktu": "2026-12-30T18:30:00+07:00",
+  "items": [{ "product_id": 1, "nama": "Kopi", "harga": 12500, "jumlah": 2 }]
 }
 ```
 
-`kode` is a UUID made by the client. Sending the same one again returns the first sale instead of recording a second. The server works out the total from its own prices and answers 409 when `harga` no longer matches.
+`kode` is a UUID made by the client. Sending the same one again returns the first sale instead of recording a second. `nama`, `harga`, and `waktu` are those at the moment of sale, so a sale made offline is accepted even when the product was changed or deleted in the meantime. Stock can go below zero, which means the count was wrong.
 
 ## Tests
 

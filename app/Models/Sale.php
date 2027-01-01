@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Sale extends Model
 {
-    protected $fillable = ['kode', 'total', 'dibayar', 'dibatalkan_pada'];
+    protected $fillable = ['kode', 'total', 'dibayar', 'waktu', 'dibatalkan_pada'];
 
-    protected $casts = ['dibatalkan_pada' => 'datetime'];
+    protected $casts = ['waktu' => 'datetime', 'dibatalkan_pada' => 'datetime'];
 
     public function items(): HasMany
     {

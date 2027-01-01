@@ -11,9 +11,11 @@ class SaleRequest extends FormRequest
         return [
             'kode' => 'required|uuid',
             'dibayar' => 'required|numeric|between:0,9999999999999',
+            'waktu' => 'nullable|date',
             'items' => 'required|array|min:1|max:200',
             'items.*.product_id' => 'required|integer|distinct',
-            'items.*.harga' => 'required|numeric',
+            'items.*.nama' => 'required|string|max:255',
+            'items.*.harga' => 'required|numeric|between:0,9999999999',
             'items.*.jumlah' => 'required|integer|between:1,10000',
         ];
     }

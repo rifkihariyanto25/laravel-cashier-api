@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Sale;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class SaleController extends Controller
@@ -16,7 +17,7 @@ class SaleController extends Controller
         // shortcut: hanya 50 terbaru, tambah filter tanggal saat halaman laporan dibuat
         return response()->json([
             'success' => true,
-            'data' => Sale::with('items')->latest('id')->limit(50)->get(),
+            'data' => Sale::with('items')->latest('waktu')->latest('id')->limit(50)->get(),
         ]);
     }
 
@@ -57,35 +58,34 @@ class SaleController extends Controller
 
     private function record(string $kode, SaleRequest $request): Sale
     {
-        $items = collect($request->validated('items'))->keyBy('product_id');
-        // Dikunci berurutan, supaya dua penjualan bersamaan tidak saling menunggu
-        $products = Product::whereKey($items->keys())->orderBy('id')->lockForUpdate()->get();
-
-        $changed = $products->count() !== $items->count()
-            || $products->contains(fn ($p) => $this->cents($p->harga) !== $this->cents($items[$p->id]['harga']));
-        abort_if($changed, 409, 'Produk atau harganya berubah. Periksa lagi totalnya sebelum menyelesaikan.');
-
-        $total = $products->sum(fn ($p) => $this->cents($p->harga) * $items[$p->id]['jumlah']);
+        $items = collect($request->validated('items'));
+        $total = $items->sum(fn ($item) => $this->cents($item['harga']) * $item['jumlah']);
         abort_if($this->cents($request->validated('dibayar')) < $total, 422, 'Uang yang diterima kurang.');
 
         $sale = Sale::create([
             'kode' => $kode,
             'total' => $total / 100,
             'dibayar' => $request->validated('dibayar'),
+            // Jam HP yang terlalu maju tidak boleh membuat penjualan di masa depan
+            'waktu' => Carbon::parse($request->validated('waktu') ?? 'now')->utc()->min(now()),
         ]);
 
-        foreach ($products as $product) {
-            $jumlah = $items[$product->id]['jumlah'];
+        // Dikunci berurutan, supaya dua penjualan bersamaan tidak saling menunggu
+        $products = Product::whereKey($items->pluck('product_id'))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+
+        foreach ($items as $item) {
+            $product = $products->get($item['product_id']);
+            // Nama dan harga saat dijual, walau produknya sudah berubah atau dihapus
             $sale->items()->create([
-                'product_id' => $product->id,
-                'nama' => $product->nama,
-                'harga' => $product->harga,
-                'jumlah' => $jumlah,
+                'product_id' => $product?->id,
+                'nama' => $item['nama'],
+                'harga' => $item['harga'],
+                'jumlah' => $item['jumlah'],
             ]);
 
             // Boleh minus: barangnya sudah di tangan pembeli, jadi catatan stoknya yang keliru
-            if ($product->stok !== null) {
-                $product->decrement('stok', $jumlah);
+            if ($product?->stok !== null) {
+                $product->decrement('stok', $item['jumlah']);
             }
         }
 
