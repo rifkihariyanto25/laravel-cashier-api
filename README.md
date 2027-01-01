@@ -8,6 +8,7 @@ A Laravel application for managing products through web pages and a REST API. Th
 - Optional stock count per product
 - Product image upload
 - Read-only product REST API at `/api/product`
+- Sales API: record a sale, list the latest 50, and cancel one. Recording reduces the stock and cancelling returns it
 - Email notifications when a product is created or updated
 
 ## Tech Stack
@@ -38,6 +39,24 @@ Set the database connection in `.env` before running the migrations.
 
 The product page is available at `http://localhost:8000/products`.
 
+## Sales API
+
+| Request | Result |
+|---|---|
+| `GET /api/sales` | The latest 50 sales with their items |
+| `POST /api/sales` | Records a sale |
+| `POST /api/sales/{kode}/cancel` | Cancels a sale and returns its stock |
+
+```json
+{
+  "kode": "7f0c9a52-5f0e-4a3c-9d7b-0a4b8f0f1c11",
+  "dibayar": 50000,
+  "items": [{ "product_id": 1, "harga": 12500, "jumlah": 2 }]
+}
+```
+
+`kode` is a UUID made by the client. Sending the same one again returns the first sale instead of recording a second. The server works out the total from its own prices and answers 409 when `harga` no longer matches.
+
 ## Tests
 
 ```bash
@@ -46,5 +65,5 @@ php artisan test
 
 ## Notes
 
-- There is no login. Anyone who can open `/products` can add, change, and delete products, so run this on a private network, or protect the site with a password on the web server before putting it online.
+- There is no login. Anyone who can open `/products` can add, change, and delete products, and anyone who can reach the API can record and cancel sales, so run this on a private network, or protect the site with a password on the web server before putting it online.
 - The default configuration writes emails to the log file. Change `MAIL_MAILER` in `.env` to send real emails.
