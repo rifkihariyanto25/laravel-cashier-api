@@ -22,7 +22,7 @@ Buka **Terminal**, lalu jalankan:
 
 ```bash
 cd ~
-git clone https://github.com/rifkihariyanto25/laravel-product-api.git laci
+git clone https://github.com/rifkihariyanto25/laravel-cashier-api.git laci
 cd laci
 composer install --no-dev --optimize-autoloader
 cp .env.example .env
@@ -75,7 +75,7 @@ Untuk mencoba dulu dengan data contoh, jalankan `php artisan db:seed --force`. P
 
 ## 6. Hubungkan HP
 
-1. Pasang APK dari [halaman rilis](https://github.com/rifkihariyanto25/flutter-product-list/releases).
+1. Pasang APK dari [halaman rilis](https://github.com/rifkihariyanto25/flutter-cashier-app/releases).
 2. Buka Laci, tekan **Atur server**.
 3. Isi alamat `toko.contoh.com` dan kata sandi toko, lalu tekan **Simpan**. Aplikasi mencoba dulu alamat itu sebelum menyimpannya.
 

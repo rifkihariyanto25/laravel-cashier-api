@@ -1,6 +1,6 @@
-# Laravel Product Management
+# Laci: Cashier API
 
-A Laravel application for managing products through web pages and a REST API. The API is the data source for [flutter-product-list](https://github.com/rifkihariyanto25/flutter-product-list).
+The backend of the Laci cashier app, built with Laravel. It manages products through web pages, and records sales and reports through a REST API. The app is [flutter-cashier-app](https://github.com/rifkihariyanto25/flutter-cashier-app).
 
 ## Features
 
@@ -17,13 +17,27 @@ A Laravel application for managing products through web pages and a REST API. Th
 - Laravel 12
 - PHP 8.2
 
+## Project Structure
+
+| Path | Contents |
+|---|---|
+| `app/Http/Controllers/` | Products, sales, and the report |
+| `app/Http/Middleware/ShopPassword.php` | The optional shop password |
+| `app/Http/Requests/` | Validation of products, sales, and periods |
+| `app/Mail/` | Product notifications |
+| `database/` | Migrations and sample data |
+| `resources/views/products/` | Product pages |
+| `routes/` | Web and API routes |
+| `docs/hosting.md` | Hosting guide |
+| `tests/Feature/` | Tests of the pages and the API |
+
 ## Getting Started
 
 Prerequisites: PHP 8.2 or later and Composer.
 
 ```bash
-git clone https://github.com/rifkihariyanto25/laravel-product-api.git
-cd laravel-product-api
+git clone https://github.com/rifkihariyanto25/laravel-cashier-api.git
+cd laravel-cashier-api
 composer install
 cp .env.example .env
 php artisan key:generate
@@ -71,7 +85,4 @@ php artisan test
 
 - There are no user accounts. Set `SHOP_PASSWORD` in `.env` to require one password, sent as HTTP Basic authentication, on every page and API request. Without it, anyone who can reach the server can change products and record or cancel sales.
 - The default configuration writes emails to the log file. Change `MAIL_MAILER` in `.env` to send real emails.
-
-## Credits
-
-The typeface is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) by Atelier Triay, under the SIL Open Font License in `public/huruf/OFL.txt`.
+- The typeface is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) by Atelier Triay, under the SIL Open Font License in `public/huruf/OFL.txt`.
