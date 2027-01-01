@@ -11,7 +11,13 @@ class PeriodRequest extends FormRequest
     {
         return [
             'dari' => 'required_with:sampai|date',
-            'sampai' => 'required_with:dari|date|after:dari',
+            'sampai' => ['bail', 'required_with:dari', 'date', function ($attribute, $value, $fail) {
+                // Bukan after:dari, karena aturan itu error bila Xdebug aktif
+                $dari = $this->input('dari');
+                if (is_string($dari) && strtotime($value) <= strtotime($dari)) {
+                    $fail('Akhir periode harus setelah awalnya.');
+                }
+            }],
         ];
     }
 

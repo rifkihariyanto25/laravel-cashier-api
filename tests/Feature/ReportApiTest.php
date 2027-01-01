@@ -58,5 +58,7 @@ class ReportApiTest extends TestCase
             ->assertOk()->assertJson(['data' => ['omzet' => 0, 'transaksi' => 0, 'terlaris' => []]]);
         $this->getJson('/api/report?dari=2026-01-02&sampai=2026-01-01')->assertUnprocessable();
         $this->getJson('/api/report?dari=2026-01-02')->assertUnprocessable();
+        $this->getJson('/api/report?dari=besok-lusa&sampai=2026-01-02')->assertUnprocessable();
+        $this->getJson('/api/report?dari[]=1&sampai[]=2')->assertUnprocessable();
     }
 }
