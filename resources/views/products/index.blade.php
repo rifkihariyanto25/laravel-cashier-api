@@ -19,7 +19,7 @@
             <tbody>
                 @foreach($products as $product)
                 <tr>
-                    <td>{{ $product->nama }}</td>
+                    <td><a href="{{ route('products.show', $product) }}">{{ $product->nama }}</a></td>
                     <td>Rp{{ number_format($product->harga, 0, ',', '.') }}</td>
                     <td>
                         <a href="{{ route('products.edit', $product->id) }}" class="btn btn-primary btn-sm">Edit</a>
