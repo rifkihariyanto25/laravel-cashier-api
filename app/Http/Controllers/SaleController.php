@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PeriodRequest;
 use App\Http\Requests\SaleRequest;
 use App\Models\Product;
 use App\Models\Sale;
@@ -12,12 +13,19 @@ use Illuminate\Support\Facades\DB;
 
 class SaleController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(PeriodRequest $request): JsonResponse
     {
-        // shortcut: hanya 50 terbaru, tambah filter tanggal saat halaman laporan dibuat
+        $period = $request->period();
+
+        // shortcut: paling banyak 200 per periode, tambah halaman bila satu hari melebihi itu
         return response()->json([
             'success' => true,
-            'data' => Sale::with('items')->latest('waktu')->latest('id')->limit(50)->get(),
+            'data' => Sale::with('items')
+                ->during($period)
+                ->latest('waktu')
+                ->latest('id')
+                ->limit($period ? 200 : 50)
+                ->get(),
         ]);
     }
 

@@ -8,7 +8,7 @@ A Laravel application for managing products through web pages and a REST API. Th
 - Optional stock count per product
 - Product image upload
 - Read-only product REST API at `/api/product`
-- Sales API: record a sale, list the latest 50, and cancel one. Recording reduces the stock and cancelling returns it
+- Sales API: record a sale, list and cancel sales, and get the revenue and best sellers of a period. Recording reduces the stock and cancelling returns it
 - Email notifications when a product is created or updated
 
 ## Tech Stack
@@ -43,7 +43,8 @@ The product page is available at `http://localhost:8000/products`.
 
 | Request | Result |
 |---|---|
-| `GET /api/sales` | The latest 50 sales with their items |
+| `GET /api/sales` | The latest 50 sales with their items, or up to 200 within a period |
+| `GET /api/report` | Revenue, number of sales, and the five best sellers, without cancelled sales |
 | `POST /api/sales` | Records a sale |
 | `POST /api/sales/{kode}/cancel` | Cancels a sale and returns its stock |
 
@@ -55,6 +56,8 @@ The product page is available at `http://localhost:8000/products`.
   "items": [{ "product_id": 1, "nama": "Kopi", "harga": 12500, "jumlah": 2 }]
 }
 ```
+
+The two `GET` requests take a period as `dari` and `sampai`, for example `?dari=2026-12-30T00:00:00%2B07:00&sampai=2026-12-31T00:00:00%2B07:00`. The end is not included.
 
 `kode` is a UUID made by the client. Sending the same one again returns the first sale instead of recording a second. `nama`, `harga`, and `waktu` are those at the moment of sale, so a sale made offline is accepted even when the product was changed or deleted in the meantime. Stock can go below zero, which means the count was wrong.
 
