@@ -28,6 +28,9 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+    // Kosong berarti siapa pun yang mencapai server ini bisa memakainya
+    'shop_password' => env('SHOP_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode
