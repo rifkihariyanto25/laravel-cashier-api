@@ -6,7 +6,7 @@ A Laravel application for managing products through web pages and a REST API. Th
 
 - Add, edit, delete, and list products
 - Product image upload
-- Product REST API at `/api/product`
+- Read-only product REST API at `/api/product`
 - Email notifications when a product is created or updated
 
 ## Tech Stack
@@ -37,6 +37,13 @@ Set the database connection in `.env` before running the migrations.
 
 The product page is available at `http://localhost:8000/products`.
 
+## Tests
+
+```bash
+php artisan test
+```
+
 ## Notes
 
+- There is no login. Anyone who can open `/products` can add, change, and delete products, so run this on a private network, or protect the site with a password on the web server before putting it online.
 - The default configuration writes emails to the log file. Change `MAIL_MAILER` in `.env` to send real emails.

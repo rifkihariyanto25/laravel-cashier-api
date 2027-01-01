@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main, kasir]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      # PHP 8.3 dan Composer sudah ada di ubuntu-24.04
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
