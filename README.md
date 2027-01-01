@@ -13,7 +13,7 @@ A Laravel application for managing products through web pages and a REST API. Th
 
 - Laravel 12
 - PHP 8.2
-- Yajra DataTables
+- DataTables
 - Tailwind CSS and Vite
 
 ## Getting Started

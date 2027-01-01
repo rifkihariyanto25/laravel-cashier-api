@@ -6,7 +6,6 @@ use App\Models\Product;
 use App\Http\Requests\ProductRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ProductCreated;
 use App\Mail\ProductUpdated;
@@ -69,15 +68,6 @@ class ProductController extends Controller
         } catch (\Exception $e) {
             // Log error jika pengiriman email gagal
             \Log::error('Gagal mengirim email: ' . $e->getMessage());
-        }
-
-        // Check if request is from API
-        if ($request->wantsJson() || $request->is('api/*')) {
-            return response()->json([
-                'success' => true,
-                'data' => $product,
-                'message' => 'Product created successfully and notification email sent'
-            ], 201);
         }
 
         return redirect()->route('products.index')
@@ -147,15 +137,6 @@ class ProductController extends Controller
             \Log::error('Gagal mengirim email update: ' . $e->getMessage());
         }
 
-        // Check if request is from API
-        if ($request->wantsJson() || $request->is('api/*')) {
-            return response()->json([
-                'success' => true,
-                'data' => $product,
-                'message' => 'Product updated successfully and notification email sent'
-            ]);
-        }
-
         return redirect()->route('products.index')
             ->with('success', 'Produk berhasil diperbarui dan notifikasi email telah dikirim.');
     }
@@ -166,7 +147,7 @@ class ProductController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Product $product, Request $request)
+    public function destroy(Product $product)
     {
         // Delete image if exists
         if ($product->image_path) {
@@ -175,37 +156,7 @@ class ProductController extends Controller
 
         $product->delete();
 
-        // Check if request is from API
-        if ($request->wantsJson() || $request->is('api/*')) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Product deleted successfully'
-            ]);
-        }
-
         return redirect()->route('products.index')
             ->with('success', 'Produk berhasil dihapus.');
-    }
-
-    /**
-     * Get products for DataTables.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function getProducts(Request $request)
-    {
-        $products = Product::query();
-
-        return DataTables::of($products)
-            ->addColumn('action', function ($product) {
-                return '<a href="' . route('products.edit', $product->id) . '" class="btn btn-primary btn-sm">Edit</a> ' .
-                    '<form action="' . route('products.destroy', $product->id) . '" method="POST" style="display:inline">' .
-                    csrf_field() .
-                    method_field('DELETE') .
-                    '<button type="submit" class="btn btn-danger btn-sm" onclick="return confirm(\'Apakah anda yakin?\')">Hapus</button></form>';
-            })
-            ->rawColumns(['action'])
-            ->make(true);
     }
 }
