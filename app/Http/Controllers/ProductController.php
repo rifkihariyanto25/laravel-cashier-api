@@ -71,7 +71,7 @@ class ProductController extends Controller
         }
 
         return redirect()->route('products.index')
-            ->with('success', 'Produk berhasil ditambahkan dan notifikasi email telah dikirim.');
+            ->with('success', 'Produk berhasil ditambahkan.');
     }
 
     /**
@@ -144,7 +144,7 @@ class ProductController extends Controller
         }
 
         return redirect()->route('products.index')
-            ->with('success', 'Produk berhasil diperbarui dan notifikasi email telah dikirim.');
+            ->with('success', 'Produk berhasil diperbarui.');
     }
 
     /**
