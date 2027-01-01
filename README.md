@@ -15,7 +15,6 @@ A Laravel application for managing products through web pages and a REST API. Th
 
 - Laravel 12
 - PHP 8.2
-- DataTables
 - Tailwind CSS and Vite
 
 ## Getting Started
@@ -71,3 +70,7 @@ php artisan test
 
 - There is no login. Anyone who can open `/products` can add, change, and delete products, and anyone who can reach the API can record and cancel sales, so run this on a private network, or protect the site with a password on the web server before putting it online.
 - The default configuration writes emails to the log file. Change `MAIL_MAILER` in `.env` to send real emails.
+
+## Credits
+
+The typeface is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) by Atelier Triay, under the SIL Open Font License in `public/huruf/OFL.txt`.

@@ -1,0 +1,65 @@
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 500; font-display: swap; src: url("huruf/BricolageGrotesque-500.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url("huruf/BricolageGrotesque-700.woff2") format("woff2"); }
+
+:root {
+    color-scheme: light dark;
+    --latar: light-dark(#f3f7f4, #0b1610);
+    --kartu: light-dark(#fff, #16231b);
+    --tinta: light-dark(#12231a, #f1f7f3);
+    --redup: light-dark(#52635a, #afc2b7);
+    --garis: light-dark(#7c8d83, #6f8478);
+    --mint: light-dark(#c5f0dc, #17452f);
+    --bahaya: light-dark(#a3201a, #ffb0a6);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--latar); color: var(--tinta); font: 500 1rem/1.4 "Bricolage Grotesque", sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { margin: 0; font-size: 2.1rem; line-height: 1.1; letter-spacing: -.035em; overflow-wrap: anywhere; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid light-dark(#0b6b40, #c9f26b); outline-offset: 2px; }
+
+.kepala { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.pesan { margin: 0 0 1rem; padding: .8rem 1.2rem; border-radius: 1.4rem; background: var(--mint); }
+
+.tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.3rem; border: 0; border-radius: 2rem; background: var(--kartu); color: var(--tinta); font: 700 1rem/1.2 "Bricolage Grotesque", sans-serif; text-decoration: none; cursor: pointer; }
+.tombol.utama { background: #c9f26b; color: #12231a; }
+.tombol.hapus { color: var(--bahaya); }
+.tombol:hover { filter: brightness(.95); }
+.deret { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+input, textarea { width: 100%; padding: .8rem 1rem; border: 1px solid var(--garis); border-radius: 1.1rem; background: var(--kartu); color: var(--tinta); font: inherit; }
+::placeholder { color: var(--redup); opacity: 1; }
+#cari { margin-bottom: 1rem; padding: .9rem 1.3rem; border-radius: 2rem; }
+
+.petak { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.petak li { display: flex; flex-direction: column; gap: .8rem; min-height: 10.5rem; padding: 1rem; border-radius: 1.75rem; background: var(--warna); }
+.petak li[hidden] { display: none; }
+.petak .isi { display: flex; flex: 1; gap: .75rem; justify-content: space-between; }
+.petak img { width: 5rem; height: 5rem; border-radius: 1.25rem; object-fit: cover; }
+.petak a.nama { font-size: 1.15rem; font-weight: 700; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
+.petak a.nama:hover { text-decoration: underline; }
+.petak p { margin: .15rem 0 0; }
+.menipis { color: var(--bahaya); font-weight: 700; }
+.warna-0 { --warna: light-dark(#ffd8b8, #4c3729); }
+.warna-1 { --warna: light-dark(#ffc9d2, #4c2930); }
+.warna-2 { --warna: light-dark(#d9f2c4, #394c29); }
+.warna-3 { --warna: light-dark(#c6e2ff, #293a4c); }
+.warna-4 { --warna: light-dark(#e4d8ff, #34294c); }
+.warna-5 { --warna: light-dark(#ffe79a, #4c4429); }
+.warna-6 { --warna: light-dark(#c5f0dc, #294c3c); }
+.warna-7 { --warna: light-dark(#fbd0f0, #4c2944); }
+
+.formulir { display: grid; gap: 1.1rem; max-width: 36rem; margin-top: 1rem; padding: 1.4rem; border-radius: 1.75rem; background: var(--kartu); }
+.formulir label { display: block; margin-bottom: .3rem; font-weight: 700; }
+.formulir .tombol:not(.utama) { background: var(--latar); }
+.formulir input, .formulir textarea { background: var(--latar); }
+.bantuan { margin: .3rem 0 0; color: var(--redup); font-size: .95rem; }
+.salah { margin: .3rem 0 0; color: var(--bahaya); font-weight: 700; }
+[aria-invalid="true"] { border: 2px solid var(--bahaya); }
+
+.rincian { display: grid; gap: 1rem; max-width: 36rem; }
+.rincian .foto { display: grid; place-items: center; padding: 1.25rem; border-radius: 2.25rem; background: var(--warna); }
+.rincian img, .formulir img { max-width: 100%; max-height: 20rem; border-radius: 1.5rem; }
+.harga { margin: 0; font-size: 2.6rem; font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+.rincian p { margin: 0; }
